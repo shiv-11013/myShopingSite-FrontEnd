@@ -21,7 +21,6 @@ function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/admin" element={<AdminPanel />} />
-        {/* /product/:id route duplicate tha, ek hata diya */}
       </Routes>
     </Router>
   );

@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Header from "../components/Header";
-import AdminStats from "../components/AdminStats"; // Import naya component
-import AdminUserTable from "../components/AdminUserTable"; // Import naya component
+import AdminStats from "../components/AdminStats";
+import AdminUserTable from "../components/AdminUserTable";
 
 const AdminPanel = () => {
   const navigate = useNavigate();
@@ -11,7 +11,6 @@ const AdminPanel = () => {
   const [currentUser, setCurrentUser] = useState(null);
 
   useEffect(() => {
-    // Check for user and admin role on component mount
     const user = JSON.parse(localStorage.getItem("user"));
     if (!user) {
       alert("Please login first");
@@ -43,7 +42,6 @@ const AdminPanel = () => {
     }
   };
 
-  // Don't render anything until the currentUser check is complete
   if (!currentUser) {
     return null;
   }
@@ -59,10 +57,8 @@ const AdminPanel = () => {
           </div>
         </div>
 
-        {/* Stats cards component */}
         <AdminStats users={users} />
 
-        {/* Users table component */}
         <AdminUserTable users={users} isLoading={isLoading} />
       </div>
     </div>

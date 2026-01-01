@@ -16,7 +16,6 @@ const Profile = () => {
   useEffect(() => {
     const savedUser = localStorage.getItem("user");
     if (!savedUser) {
-      // alert() hata diya, seedha login par bhej diya
       navigate("/login");
       return;
     }
@@ -62,11 +61,9 @@ const Profile = () => {
                 </span>
               </div>
             </div>
-            {/* ... baaki UI ... */}
           </div>
 
           <div className="col-lg-8">
-            {/* Personal Information */}
             <div className="card border-0 shadow-sm mb-4">
               <div className="card-header bg-white py-3">
                 <h5 className="mb-0 fw-bold">Personal Information</h5>
@@ -115,7 +112,6 @@ const Profile = () => {
               </div>
             </div>
 
-            {/* Address Information */}
             <div className="card border-0 shadow-sm">
               <div className="card-header bg-white py-3">
                 <h5 className="mb-0 fw-bold">Address Information</h5>
@@ -135,7 +131,6 @@ const Profile = () => {
               </div>
             </div>
 
-            {/* Account Details */}
             <div className="card border-0 shadow-sm mt-4">
               <div className="card-header bg-white py-3">
                 <h5 className="mb-0 fw-bold">Account Details</h5>

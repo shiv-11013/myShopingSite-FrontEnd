@@ -1,10 +1,8 @@
-// frontend/src/components/ProductCard.js
-// This is the component extracted from ProductList.js
+
 import React from "react";
 import { FaHeart } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 
-// Note: We pass all props that ProductList was passing to its internal component
 function ProductCard({ product, isInWishlist, toggleWishlist, addToCart }) {
   const navigate = useNavigate();
   const productImage = product.images?.[0] || "https://via.placeholder.com/150";

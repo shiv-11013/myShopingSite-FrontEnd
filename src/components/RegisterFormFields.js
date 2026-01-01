@@ -1,7 +1,6 @@
 import React from "react";
 import { FaUser, FaPhone, FaMapMarkerAlt, FaGlobe } from "react-icons/fa";
 
-// Is component ko COUNTRIES aur INDIAN_STATES data props ke zariye chahiye
 const RegisterFormFields = ({
   formData,
   handleChange,

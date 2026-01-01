@@ -145,8 +145,7 @@ const ProductList = () => {
     return filtered;
   };
   
-  // ✅ --- FIX: YEH FUNCTION UPAR MOVE KAR DIYA GAYA HAI ---
-  // Isse 'groupProductsByCategory' call hone se pehle define ho gaya hai
+
   const groupProductsByCategory = (productsList) => {
     const grouped = {};
     productsList.forEach((product) => {

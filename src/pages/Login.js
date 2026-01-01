@@ -1,15 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import {
-  FaEye,
-  FaEyeSlash,
-  FaEnvelope,
-  FaLock,
-} from "react-icons/fa";
+import { FaEye, FaEyeSlash, FaEnvelope, FaLock } from "react-icons/fa";
 import "./Login.css";
-import RegisterFormFields from "../components/RegisterFormFields"; // Import naya component
+import RegisterFormFields from "../components/RegisterFormFields";
 
-// In constants ko parent mein rakha hai taaki inhe props ke through pass kiya ja sake
 const COUNTRIES = [
   { name: "India", code: "+91" },
   { name: "United States", code: "+1" },
@@ -23,11 +17,34 @@ const COUNTRIES = [
 ];
 
 const INDIAN_STATES = [
-  "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh",
-  "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka",
-  "Kerala", "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram",
-  "Nagaland", "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu",
-  "Telangana", "Tripura", "Uttar Pradesh", "Uttarakhand", "West Bengal",
+  "Andhra Pradesh",
+  "Arunachal Pradesh",
+  "Assam",
+  "Bihar",
+  "Chhattisgarh",
+  "Goa",
+  "Gujarat",
+  "Haryana",
+  "Himachal Pradesh",
+  "Jharkhand",
+  "Karnataka",
+  "Kerala",
+  "Madhya Pradesh",
+  "Maharashtra",
+  "Manipur",
+  "Meghalaya",
+  "Mizoram",
+  "Nagaland",
+  "Odisha",
+  "Punjab",
+  "Rajasthan",
+  "Sikkim",
+  "Tamil Nadu",
+  "Telangana",
+  "Tripura",
+  "Uttar Pradesh",
+  "Uttarakhand",
+  "West Bengal",
 ];
 
 const Login = () => {
@@ -49,7 +66,6 @@ const Login = () => {
   });
 
   useEffect(() => {
-    // Check if user is already logged in on component mount
     const savedUser = localStorage.getItem("user");
     if (savedUser) {
       setCurrentUser(JSON.parse(savedUser));
@@ -64,7 +80,6 @@ const Login = () => {
     }));
 
     if (name === "country") {
-      // Auto-update country code when country changes
       const selectedCountry = COUNTRIES.find(
         (country) => country.name === value
       );
@@ -104,16 +119,22 @@ const Login = () => {
           alert(data.message);
           navigate("/");
         } else {
-          // On successful registration, switch to login form
           alert(data.message);
           setIsLogin(true);
           setFormData({
-            fullName: "", email: "", password: "", phone: "", countryCode: "+91",
-            address: "", city: "", state: "", country: "India", zipCode: "",
+            fullName: "",
+            email: "",
+            password: "",
+            phone: "",
+            countryCode: "+91",
+            address: "",
+            city: "",
+            state: "",
+            country: "India",
+            zipCode: "",
           });
         }
       } else {
-        // Handle backend validation errors
         if (data.errors) {
           const errorMessages = data.errors.map((err) => err.msg).join("\n");
           alert(errorMessages);
@@ -128,7 +149,6 @@ const Login = () => {
   };
 
   const handleSwitchAccount = () => {
-    // Log out current user to allow login with a different account
     localStorage.removeItem("user");
     setCurrentUser(null);
     setIsLogin(true);
@@ -136,7 +156,6 @@ const Login = () => {
   };
 
   const handleSignUpNew = () => {
-    // Log out current user to allow creation of a new account
     localStorage.removeItem("user");
     setCurrentUser(null);
     setIsLogin(false);
@@ -178,7 +197,7 @@ const Login = () => {
                 <div className="col-md-5 bg-gradient-purple text-white p-5 d-flex flex-column justify-content-center position-relative overflow-hidden">
                   <div className="decorative-circle circle-1"></div>
                   <div className="decorative-circle circle-2"></div>
-                  
+
                   <div className="position-relative" style={{ zIndex: 10 }}>
                     <h1 className="display-4 fw-bold mb-4">
                       Welcome to MyShoppingSite
@@ -190,15 +209,24 @@ const Login = () => {
                     </p>
                     <div className="d-flex flex-column gap-3">
                       <div className="d-flex align-items-center gap-3">
-                        <div className="feature-icon"> <span>🛍️</span> </div>
+                        <div className="feature-icon">
+                          {" "}
+                          <span>🛍️</span>{" "}
+                        </div>
                         <p className="mb-0">Exclusive deals & offers</p>
                       </div>
                       <div className="d-flex align-items-center gap-3">
-                        <div className="feature-icon"> <span>🚚</span> </div>
+                        <div className="feature-icon">
+                          {" "}
+                          <span>🚚</span>{" "}
+                        </div>
                         <p className="mb-0">Fast & free delivery</p>
                       </div>
                       <div className="d-flex align-items-center gap-3">
-                        <div className="feature-icon"> <span>🔒</span> </div>
+                        <div className="feature-icon">
+                          {" "}
+                          <span>🔒</span>{" "}
+                        </div>
                         <p className="mb-0">Secure payments</p>
                       </div>
                     </div>
@@ -230,7 +258,6 @@ const Login = () => {
 
                     <form onSubmit={handleSubmit}>
                       {!isLogin && (
-                        // Component ko yahan render kiya
                         <RegisterFormFields
                           formData={formData}
                           handleChange={handleChange}

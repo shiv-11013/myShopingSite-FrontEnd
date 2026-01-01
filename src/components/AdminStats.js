@@ -1,7 +1,7 @@
 import React from "react";
 
 const AdminStats = ({ users }) => {
-  // Calculate stats here instead of in the parent
+
   const adminCount = users.filter((user) => user.role === "admin").length;
   const regularUserCount = users.filter((user) => user.role === "user").length;
 

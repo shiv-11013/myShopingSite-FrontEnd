@@ -1,5 +1,3 @@
-/* frontend/src/pages/Login.css */
-
 .auth-page-container {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
   min-height: 100vh;
@@ -103,7 +101,7 @@
   .circle-2 {
     display: none;
   }
-  
+
   .bg-gradient-purple {
     padding: 3rem 2rem !important;
   }

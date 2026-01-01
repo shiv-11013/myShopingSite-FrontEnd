@@ -2,8 +2,8 @@ import { useParams, useNavigate } from "react-router-dom";
 import Header from "../components/Header";
 import { useState, useEffect } from "react";
 import { FaStar } from "react-icons/fa";
-import ProductImage from "../components/ProductImage"; // Import naya component
-import ProductInfo from "../components/ProductInfo"; // Import naya component
+import ProductImage from "../components/ProductImage"; 
+import ProductInfo from "../components/ProductInfo"; 
 
 const AVAILABLE_SIZES = ["S", "M", "XL", "XXL"];
 
@@ -39,7 +39,6 @@ const ProductDetails = () => {
 
   const toggleWishlist = (productId) => {
     setWishlist((prevWishlist) => {
-      // Check if item already exists to either add or remove it
       const newWishlist = prevWishlist.includes(productId)
         ? prevWishlist.filter((itemId) => itemId !== productId)
         : [...prevWishlist, productId];
@@ -50,7 +49,9 @@ const ProductDetails = () => {
   useEffect(() => {
     setIsLoading(true);
     fetch(`${process.env.REACT_APP_API_URL}/api/product_details/${id}`)
-      .then((res) => (res.ok ? res.json() : Promise.reject("Product not found")))
+      .then((res) =>
+        res.ok ? res.json() : Promise.reject("Product not found")
+      )
       .then((data) => {
         setProduct(data.data.product);
         setIsLoading(false);
@@ -72,23 +73,20 @@ const ProductDetails = () => {
       ...product,
       quantity,
       selectedSize,
-      // Create a unique cart ID based on product ID and size
+
       cartItemId: `${product._id}-${selectedSize}`,
     };
 
     setCart((prevCart) => {
-      // Check if this exact item (with size) is already in cart
       const existingItemIndex = prevCart.findIndex(
         (item) => item.cartItemId === itemToAdd.cartItemId
       );
 
       if (existingItemIndex > -1) {
-        // If found, just update the quantity
         const updatedCart = [...prevCart];
         updatedCart[existingItemIndex].quantity += quantity;
         return updatedCart;
       } else {
-        // Otherwise, add as a new item
         return [...prevCart, itemToAdd];
       }
     });
@@ -99,7 +97,6 @@ const ProductDetails = () => {
     navigate("/cart");
   };
 
-  // This helper function is passed down as a prop
   const renderRating = (rating) => {
     const stars = [];
     for (let i = 1; i <= 5; i++) {
@@ -116,25 +113,29 @@ const ProductDetails = () => {
 
   if (isLoading)
     return (
-      <div className="container my-4"> <Header /> <p>Loading product...</p> </div>
+      <div className="container my-4">
+        {" "}
+        <Header /> <p>Loading product...</p>{" "}
+      </div>
     );
   if (error || !product)
     return (
-      <div className="container my-4"> <Header /> <p className="text-danger">{error}</p> </div>
+      <div className="container my-4">
+        {" "}
+        <Header /> <p className="text-danger">{error}</p>{" "}
+      </div>
     );
 
   return (
     <div className="container my-4">
       <Header />
       <div className="row">
-        {/* Left Column (Image) - Ab ek alag component hai */}
         <ProductImage
           product={product}
           wishlist={wishlist}
           toggleWishlist={toggleWishlist}
         />
-        
-        {/* Right Column (Info) - Ab ek alag component hai */}
+
         <ProductInfo
           product={product}
           renderRating={renderRating}

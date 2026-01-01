@@ -8,10 +8,10 @@ function Header() {
   const [user, setUser] = useState(null);
 
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const dropdownRef = useRef(null); // Used to detect clicks outside the dropdown
+  const dropdownRef = useRef(null);
 
   const updateCountsFromStorage = () => {
-    // Fetches cart/wishlist/user data from localStorage
+    
     const savedWishlist = localStorage.getItem("wishlist");
     const wishlist = savedWishlist ? JSON.parse(savedWishlist) : [];
     setWishlistCount(wishlist.length);
@@ -27,9 +27,9 @@ function Header() {
   useEffect(() => {
     updateCountsFromStorage();
     
-    // Listen for our custom event to update counts immediately
+    
     window.addEventListener("storageUpdate", updateCountsFromStorage);
-    // Listen for browser storage event (e.g., other tabs)
+  
     window.addEventListener("storage", updateCountsFromStorage);
 
     return () => {
@@ -39,7 +39,7 @@ function Header() {
   }, []);
 
   useEffect(() => {
-    // This effect handles closing the dropdown if user clicks outside of it
+  
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
         setIsDropdownOpen(false);
@@ -55,7 +55,7 @@ function Header() {
     localStorage.removeItem("user");
     setUser(null);
     setIsDropdownOpen(false);
-    window.location.href = "/"; // Force full refresh to clear all states
+    window.location.href = "/"; 
   };
 
   const handleSwitchAccount = () => {
